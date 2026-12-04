@@ -2,9 +2,9 @@ name: CMake
 
 on:
   push:
-    branches: ["main"]
+    branches: [ "main", "release-v0.7.12", "release-candidate-v0.8.0", "release-v0.8.0-beta1" ]
   pull_request:
-    branches: ["main"]
+    branches: [ "main", "release-v0.7.12", "release-candidate-v0.8.0", "release-v0.8.0-beta1" ]
   #  pull_request_target:
   #    branches: [ "main" ]
   workflow_dispatch:
@@ -15,97 +15,11 @@ on:
         type: choice
         options:
           - ""
-          - ARCController
-          - ASiLVLABC
-          - ASiLVLWASD
-          - Blank
-          - Pico
-          - PicoW
-          - Pico2
-          - BentoBox
-          - FlatboxRev4
-          - FlatboxRev5
-          - FlatboxRev5RGB
-          - FlatboxRev5USBPassthrough
-          - FlatboxRev5Southpaw
-          - FlatboxRev8
-          - Granola
-          - GranolaBeacon
-          - AdafruitKB2040
-          - KeyboardConverter
-          - Haute42COSMOXB16
-          - Haute42COSMOXC16
-          - Haute42COSMOXC16S
-          - Haute42COSMOXCAS
-          - Haute42COSMOXCASLite
-          - Haute42COSMOXCAT
-          - Haute42COSMOXE16
-          - Haute42COSMOXG12
-          - Haute42COSMOXG13
-          - Haute42COSMOXG16
-          - Haute42COSMOXM12Plus
-          - Haute42COSMOXM13
-          - Haute42COSMOXM16
-          - Haute42COSMOXM16Plus
-          - Haute42COSMOXMLite
-          - Haute42COSMOXMini
-          - Haute42COSMOXMUltra
-          - Haute42COSMOXMUltraGen2
-          - Haute42COSMOXP12
-          - Haute42COSMOXR16
-          - Haute42COSMOXS13
-          - Haute42COSMOXS16
-          - Haute42COSMOXT12
-          - Haute42COSMOXT13
-          - Haute42COSMOXT16
-          - Haute42COSMOXU12
-          - Haute42COSMOXU16
-          - Haute42COSMOXX
-          - Haute42COSMOXXAnalog
-          - Haute42COSMOXXMove
-          - Liatris
-          - MavercadeKeebBrawler01
-          - MavercadeKeebBrawler02MX
-          - MavercadeKeebBrawler02MXRev3
-          - MavercadeKeebBrawler03MX
-          - MavercadeKeebBrawler03MXRev3
-          - MavercadeKeebBrawler04MX
-          - MavercadeKeebBrawler04MXRev3
-          - MavercadeKeebBrawler05
-          - MavercadeKeebFighter02
-          - MavercadeKeebFighter03
-          - MavercadeKeebFighter04
-          - MavercadeKeebFighterPlusS3
-          - MavercadeKeebFighterPlusS3Rev3
-          - MavercadeKeebFighterPlusS4
-          - MavercadeKeebFighterPlusS4Rev3
-          - MavercadeRev1
-          - MiSTercadeV2
-          - OpenCore0
-          - OpenCore0MIXUP
-          - OpenCore0WASD
-          - OSUMGP-RP2040
-          - PicoFightingBoard
-          - PimoroniPicoPlus2
-          - PXPGamepad
-          - ReflexCtrlGenesis6
-          - ReflexCtrlNES
-          - ReflexCtrlSaturn
-          - ReflexCtrlSNES
-          - ReflexCtrlVB
-          - ReflexEncodeV1.2
-          - ReflexEncodeV2.0
-          - RP2040AdvancedBreakoutBoard
-          - RP2040AdvancedBreakoutBoardUSBPassthrough
-          - RP2040MiniBreakoutBoard
-          - RP2040MiniBreakoutBoardUSBPassthrough
-          - SeeedXIAORP2040
-          - SparkFunProMicro
-          - SparkFunProMicroRP2350
-          - WaveshareZero
-          - WaveshareRP2350BPlusW
-          - SGFDevices
-          - ZeroRhythm
+          - Alpenmeister
+          - AlpenmeisterS
+          - AlpenmeisterTE
+          - MeisterboardZero
+          - MeisterConverter
 
 env:
   BUILD_TYPE: Release
@@ -131,7 +45,7 @@ jobs:
     runs-on: ubuntu-22.04
     strategy:
       matrix:
-        GP2040_BOARDCONFIG: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.board_config != '' && fromJSON(format('["{0}"]', github.event.inputs.board_config)) || fromJSON(needs.build-config-list.outputs.matrix) }}
+        GP2040_BOARDCONFIG: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.board_config != '' && fromJSON(format('["{0}"]', github.event.inputs.board_config)) || fromJSON('["Alpenmeister", "AlpenmeisterS", "AlpenmeisterTE", "MeisterConverter", "MeisterboardZero"]') }}
     steps:
       - name: Setup cmake
         uses: jwlawson/actions-setup-cmake@v2
