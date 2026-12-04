@@ -68,21 +68,53 @@
 #define KEY_BUTTON_A2   HID_KEY_F2            // A2     | ~      | Capture | ~        | 14     | ~      |
 #define KEY_BUTTON_FN   -1                    // Hotkey Function                                        |
 
-// LED Stuff
+// old LED Stuff
 //
 #define BOARD_LEDS_PIN 0
-#define BUTTON_LAYOUT BUTTON_LAYOUT_STICKLESS
+//#define BUTTON_LAYOUT BUTTON_LAYOUT_STICKLESS
 #define LED_BRIGHTNESS_MAXIMUM 100
 #define LED_BRIGHTNESS_STEPS 5
 #define LED_FORMAT LED_FORMAT_GRB
-#define LEDS_PER_PIXEL 26
-#define LEDS_BASE_ANIMATION_INDEX 1
-#define LEDS_BUTTON_A2 0
+//#define LEDS_PER_PIXEL 26
+//#define LEDS_BASE_ANIMATION_INDEX 1
+//#define LEDS_BUTTON_A2 0
 //#define CASE_RGB_TYPE CASE_RGB_TYPE_STATIC
 //#define CASE_RGB_INDEX 0
 //#define CASE_RGB_COUNT 16
 //#define CASE_RGB_COLOR ColorWhite
 
+// New LED Stuff
+
+// Data format = {first led index, leds on this light, xcoord, ycoord, GPIO pin/case light Index, Type, input source}
+// LED order list
+// L3, LEFT, DOWN, RIGHT, L1, B3, B4, R1, R3
+// L3_2, LEFT_2, DOWN_2, RIGHT_2, MID, B1, B2, R2, R3_2
+// UP, L2
+
+#define LIGHT_DATA_NAME_DEFAULT "Butterfly"
+#define LIGHT_DATA_SIZE_DEFAULT 20
+#define LIGHT_DATA_DEFAULT \
+0, 1, 6, 10, 5, LightType::LightType_ActionButton, LightInputSource::LightInputSource_GPIO, \
+1, 1, 8, 9, 7, LightType::LightType_ActionButton, LightInputSource::LightInputSource_GPIO, \
+2, 1, 10, 9, 9, LightType::LightType_ActionButton, LightInputSource::LightInputSource_GPIO, \
+3, 1, 12, 10, 11, LightType::LightType_ActionButton, LightInputSource::LightInputSource_GPIO, \
+4, 1, 14, 11, 13, LightType::LightType_ActionButton, LightInputSource::LightInputSource_GPIO, \
+5, 1, 16, 10, 21, LightType::LightType_ActionButton, LightInputSource::LightInputSource_GPIO, \
+6, 1, 18, 9, 23, LightType::LightType_ActionButton, LightInputSource::LightInputSource_GPIO, \
+7, 1, 20, 9, 25, LightType::LightType_ActionButton, LightInputSource::LightInputSource_GPIO, \
+8, 1, 22, 10, 27, LightType::LightType_ActionButton, LightInputSource::LightInputSource_GPIO, \
+9, 1, 6, 12, 4, LightType::LightType_ActionButton, LightInputSource::LightInputSource_GPIO, \
+10, 1, 8, 11, 6, LightType::LightType_ActionButton, LightInputSource::LightInputSource_GPIO, \
+11, 1, 10, 11, 8, LightType::LightType_ActionButton, LightInputSource::LightInputSource_GPIO, \
+12, 1, 12, 12, 10, LightType::LightType_ActionButton, LightInputSource::LightInputSource_GPIO, \
+13, 1, 14, 13, 12, LightType::LightType_ActionButton, LightInputSource::LightInputSource_GPIO, \
+14, 1, 16, 12, 20, LightType::LightType_ActionButton, LightInputSource::LightInputSource_GPIO, \
+15, 1, 18, 11, 22, LightType::LightType_ActionButton, LightInputSource::LightInputSource_GPIO, \
+16, 1, 20, 11, 24, LightType::LightType_ActionButton, LightInputSource::LightInputSource_GPIO, \
+17, 1, 22, 12, 26, LightType::LightType_ActionButton, LightInputSource::LightInputSource_GPIO, \
+18, 1, 13, 15, 3, LightType::LightType_ActionButton, LightInputSource::LightInputSource_GPIO, \
+19, 1, 15, 15, 2, LightType::LightType_ActionButton, LightInputSource::LightInputSource_GPIO
+	
 // Display Stuff
 //
 #define HAS_I2C_DISPLAY 1
