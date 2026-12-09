@@ -148,6 +148,23 @@ public:
 	void setSOCDMode(SOCDMode socdMode);
 	void setDpadMode(DpadMode dpadMode) { options.dpadMode = dpadMode; }
 
+	/**
+	 * @brief LED action of the hotkey held this pass, or HOTKEY_LEDS_NONE.
+	 * Written by hotkey() on core 0, read by the RGB LED add-on on core 1.
+	 */
+	GamepadHotkey getLedHotkeyAction() const { return ledHotkeyAction; }
+
+	/**
+	 * @brief True if any hotkey slot is assigned an LED action. The RGB LED add-on
+	 * then uses these hotkeys instead of its fixed S1 + S2 button combinations.
+	 */
+	bool hasLedHotkeys() const { return ledHotkeysAssigned; }
+
+	static bool isLedHotkeyAction(GamepadHotkey action) {
+		return (action >= HOTKEY_LEDS_PROFILE_UP && action <= HOTKEY_LEDS_BRIGHTNESS_DOWN) ||
+			(action >= HOTKEY_LEDS_PROFILE_1 && action <= HOTKEY_LEDS_OFF);
+	}
+
 	GamepadState state;
 	GamepadState turboState;
 	GamepadAuxState auxState;
@@ -257,6 +274,9 @@ private:
 	HotkeyEntry hotkeys[16];
 	uint32_t commonHotkeyButtons;
 	GamepadHotkey lastAction = HOTKEY_NONE;
+	volatile GamepadHotkey ledHotkeyAction = HOTKEY_LEDS_NONE;
+	GamepadHotkey pendingLedHotkeyAction = HOTKEY_LEDS_NONE;
+	bool ledHotkeysAssigned = false;
 	uint32_t processedButtons = 0;
 	uint8_t analogDpad = 0;
 
