@@ -66,31 +66,101 @@
 #define KEY_BUTTON_R3   HID_KEY_MINUS         // R3     | RS     | RS      | R3       | 12     | RS     |
 #define KEY_BUTTON_A1   HID_KEY_9             // A1     | Guide  | Home    | PS       | 13     | ~      |
 #define KEY_BUTTON_A2   HID_KEY_F2            // A2     | ~      | Capture | ~        | 14     | ~      |
-#define KEY_BUTTON_FN   -1                    // Hotkey Function                                        |
+
+// Hotkey stuff
+// 01: S1 + S2 + B1 -> Profile 1
+#define HOTKEY_01_AUX_MASK 0
+#define HOTKEY_01_BUTTONS_MASK 769
+#define HOTKEY_01_DPAD_MASK 0
+#define HOTKEY_01_ACTION 15
+ 
+// 02: S1 + S2 + B2 -> Profile 2
+#define HOTKEY_02_AUX_MASK 0
+#define HOTKEY_02_BUTTONS_MASK 770
+#define HOTKEY_02_DPAD_MASK 0
+#define HOTKEY_02_ACTION 16
+ 
+// 03: S1 + S2 + R2 -> Profile 3
+#define HOTKEY_03_AUX_MASK 0
+#define HOTKEY_03_BUTTONS_MASK 896
+#define HOTKEY_03_DPAD_MASK 0
+#define HOTKEY_03_ACTION 17
+ 
+// 04: S1 + S2 + B3 -> Profile 4
+#define HOTKEY_04_AUX_MASK 0
+#define HOTKEY_04_BUTTONS_MASK 772
+#define HOTKEY_04_DPAD_MASK 0
+#define HOTKEY_04_ACTION 18
+ 
+// 05: S1 + S2 + B4 -> Profile 5
+#define HOTKEY_05_AUX_MASK 0
+#define HOTKEY_05_BUTTONS_MASK 776
+#define HOTKEY_05_DPAD_MASK 0
+#define HOTKEY_05_ACTION 71
+ 
+// 06: S1 + S2 + R1 -> Profile 6
+#define HOTKEY_06_AUX_MASK 0
+#define HOTKEY_06_BUTTONS_MASK 800
+#define HOTKEY_06_DPAD_MASK 0
+#define HOTKEY_06_ACTION 72
+ 
+// 07-16: unused
+#define HOTKEY_07_AUX_MASK 0
+#define HOTKEY_07_BUTTONS_MASK 0
+#define HOTKEY_07_DPAD_MASK 0
+#define HOTKEY_07_ACTION 0
+#define HOTKEY_08_AUX_MASK 0
+#define HOTKEY_08_BUTTONS_MASK 0
+#define HOTKEY_08_DPAD_MASK 0
+#define HOTKEY_08_ACTION 0
+#define HOTKEY_09_AUX_MASK 0
+#define HOTKEY_09_BUTTONS_MASK 0
+#define HOTKEY_09_DPAD_MASK 0
+#define HOTKEY_09_ACTION 0
+#define HOTKEY_10_AUX_MASK 0
+#define HOTKEY_10_BUTTONS_MASK 0
+#define HOTKEY_10_DPAD_MASK 0
+#define HOTKEY_10_ACTION 0
+#define HOTKEY_11_AUX_MASK 0
+#define HOTKEY_11_BUTTONS_MASK 0
+#define HOTKEY_11_DPAD_MASK 0
+#define HOTKEY_11_ACTION 0
+#define HOTKEY_12_AUX_MASK 0
+#define HOTKEY_12_BUTTONS_MASK 0
+#define HOTKEY_12_DPAD_MASK 0
+#define HOTKEY_12_ACTION 0
+#define HOTKEY_13_AUX_MASK 0
+#define HOTKEY_13_BUTTONS_MASK 0
+#define HOTKEY_13_DPAD_MASK 0
+#define HOTKEY_13_ACTION 0
+#define HOTKEY_14_AUX_MASK 0
+#define HOTKEY_14_BUTTONS_MASK 0
+#define HOTKEY_14_DPAD_MASK 0
+#define HOTKEY_14_ACTION 0
+#define HOTKEY_15_AUX_MASK 0
+#define HOTKEY_15_BUTTONS_MASK 0
+#define HOTKEY_15_DPAD_MASK 0
+#define HOTKEY_15_ACTION 0
+#define HOTKEY_16_AUX_MASK 0
+#define HOTKEY_16_BUTTONS_MASK 0
+#define HOTKEY_16_DPAD_MASK 0
+#define HOTKEY_16_ACTION 0
 
 // old LED Stuff
 //
 #define BOARD_LEDS_PIN 0
-//#define BUTTON_LAYOUT BUTTON_LAYOUT_STICKLESS
 #define LED_BRIGHTNESS_MAXIMUM 100
-#define LED_BRIGHTNESS_STEPS 5
 #define LED_FORMAT LED_FORMAT_GRB
-//#define LEDS_PER_PIXEL 26
-//#define LEDS_BASE_ANIMATION_INDEX 1
-//#define LEDS_BUTTON_A2 0
-//#define CASE_RGB_TYPE CASE_RGB_TYPE_STATIC
-//#define CASE_RGB_INDEX 0
-//#define CASE_RGB_COUNT 16
-//#define CASE_RGB_COLOR ColorWhite
+#define LEDS_PROFILE0_BASE_ANIMATION_INDEX 1
 
 // New LED Stuff
-
+//
 // Data format = {first led index, leds on this light, xcoord, ycoord, GPIO pin/case light Index, Type, input source}
 // LED order list
 // L3, LEFT, DOWN, RIGHT, L1, B3, B4, R1, R3
 // L3_2, LEFT_2, DOWN_2, RIGHT_2, MID, B1, B2, R2, R3_2
 // UP, L2
-
+//
 #define LIGHT_DATA_NAME_DEFAULT "Butterfly"
 #define LIGHT_DATA_SIZE_DEFAULT 20
 #define LIGHT_DATA_DEFAULT \
@@ -115,17 +185,6 @@
 18, 1, 13, 15, 3, LightType::LightType_ActionButton, LightInputSource::LightInputSource_GPIO, \
 19, 1, 15, 15, 2, LightType::LightType_ActionButton, LightInputSource::LightInputSource_GPIO
 	
-// Display Stuff
-//
-#define HAS_I2C_DISPLAY 1
-#define I2C1_ENABLED 1
-#define DISPLAY_I2C_BLOCK i2c1
-#define I2C1_PIN_SDA 14
-#define I2C1_PIN_SCL 15
-#define DISPLAY_FLIP 0
-#define SPLASH_MODE SPLASH_MODE_STATIC
-#define SPLASH_DURATION 3000
-
 // USB Passthrough Stuff
 //
 #define USB_PERIPHERAL_ENABLED 1
@@ -137,6 +196,17 @@
 #define DEFAULT_SOCD_MODE SOCD_MODE_NEUTRAL
 #define DEFAULT_INPUT_MODE_B4 INPUT_MODE_PS5
 #define DEFAULT_PS5AUTHENTICATION_TYPE INPUT_MODE_AUTH_TYPE_USB
+
+// Display Stuff
+//
+#define HAS_I2C_DISPLAY 1
+#define I2C1_ENABLED 1
+#define DISPLAY_I2C_BLOCK i2c1
+#define I2C1_PIN_SDA 14
+#define I2C1_PIN_SCL 15
+#define DISPLAY_FLIP 0
+#define SPLASH_MODE SPLASH_MODE_STATIC
+#define SPLASH_DURATION 3000
 
 #define BUTTON_LAYOUT BUTTON_LAYOUT_BOARD_DEFINED_A
 #define BUTTON_LAYOUT_RIGHT BUTTON_LAYOUT_BOARD_DEFINED_B
@@ -151,7 +221,7 @@
     {GP_ELEMENT_PIN_BUTTON, {22, 30, 5, 5, 1, 1, 6, GP_SHAPE_ELLIPSE}},\
     {GP_ELEMENT_PIN_BUTTON, {37, 30, 5, 5, 1, 1, 8, GP_SHAPE_ELLIPSE}},\
     {GP_ELEMENT_PIN_BUTTON, {50, 36, 5, 5, 1, 1,10, GP_SHAPE_ELLIPSE}},\
-    {GP_ELEMENT_PIN_BUTTON, {51, 56, 7, 7, 1, 1, 3, GP_SHAPE_ELLIPSE}},\
+    {GP_ELEMENT_PIN_BUTTON, {51, 56, 7, 7, 1, 1, 3, GP_SHAPE_ELLIPSE}}\
 }
 
 #define DEFAULT_BOARD_LAYOUT_B_NAME "Butterfly"
@@ -166,7 +236,7 @@
     {GP_ELEMENT_PIN_BUTTON, {90, 30, 5, 5, 1, 1,22, GP_SHAPE_ELLIPSE}},\
     {GP_ELEMENT_PIN_BUTTON, {105,30, 5, 5, 1, 1,24, GP_SHAPE_ELLIPSE}},\
 		{GP_ELEMENT_PIN_BUTTON, {120,38, 7, 7, 1, 1,26, GP_SHAPE_ELLIPSE}},\
-    {GP_ELEMENT_PIN_BUTTON, {75, 56, 7, 6, 1, 1, 2, GP_SHAPE_ELLIPSE}},\
+    {GP_ELEMENT_PIN_BUTTON, {75, 56, 7, 6, 1, 1, 2, GP_SHAPE_ELLIPSE}}\
 }
 
 #define DEFAULT_SPLASH \
