@@ -65,6 +65,19 @@ void AnimationStation::HandleEvent(GamepadHotkey action) {
     switch(action) {
         case HOTKEY_LEDS_NONE:
             break;
+        case HOTKEY_LEDS_PROFILE_1:
+        case HOTKEY_LEDS_PROFILE_2:
+        case HOTKEY_LEDS_PROFILE_3:
+        case HOTKEY_LEDS_PROFILE_4:
+            if ( SelectProfile(action - HOTKEY_LEDS_PROFILE_1) ) {
+              bChangeDetected = true;
+            }
+            break;
+        case HOTKEY_LEDS_OFF:
+            if ( SelectProfile(-1) ) {
+              bChangeDetected = true;
+            }
+            break;
         case HOTKEY_LEDS_BRIGHTNESS_UP:
             IncreaseBrightnessByStep();
             bChangeDetected = true;
@@ -175,6 +188,25 @@ bool AnimationStation::DecreaseProfile() {
         }
     }
     return false;
+}
+
+// Switches straight to one LED profile (0 to MAX_ANIMATION_PROFILES-1), or turns
+// the LEDs off with -1. A profile that is not enabled is left alone.
+bool AnimationStation::SelectProfile(int8_t profileIndex) {
+    // a profile hotkey wakes the animations from the idle timeout
+    timeLastButtonPressed = get_absolute_time();
+
+    AnimationOptions & options = Storage::getInstance().getAnimationOptions();
+    if ( profileIndex < -1 || profileIndex >= MAX_ANIMATION_PROFILES )
+        return false;
+    if ( profileIndex >= 0 && !options.profiles[profileIndex].bEnabled )
+        return false;
+    if ( profileIndex == options.baseProfileIndex )
+        return false;
+
+    SetMode(profileIndex);
+    EventManager::getInstance().triggerEvent(new GPLEDEvent(true, false, false, false, false));
+    return true;
 }
 
 void AnimationStation::HandlePressedPins(const std::vector<int32_t>& pressedPins) {
