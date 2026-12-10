@@ -1,4 +1,4 @@
-import { useContext, useEffect, useRef, useState } from 'react';
+import { Fragment, useContext, useEffect, useRef, useState } from 'react';
 import { Button, Form, Modal, Nav, Row, Col, Tab } from 'react-bootstrap';
 import { Formik, useFormikContext } from 'formik';
 import { NavLink } from 'react-router-dom';
@@ -855,8 +855,6 @@ const hotkeySchema = {
 	auxMask: yup.number().required().label('Function Key'),
 };
 
-// Buttons of a hotkey are listed with the usual modifiers first; the sort is
-// stable, so all other buttons keep their order
 const HOTKEY_MODIFIERS = ['S1', 'S2', 'A1', 'A2', 'A3', 'A4'];
 const HOTKEY_BUTTON_ORDER = BUTTON_MASKS_OPTIONS.filter((o) => o.value)
 	.sort(
@@ -1218,8 +1216,6 @@ export default function SettingsPage() {
 	const [keyMappings, setKeyMappings] = useState([baseButtonMappings]);
 	const [keyboardProfile, setKeyboardProfile] = useState(0);
 
-	// The button mask of a hotkey keeps no order. While the page is open, each
-	// field keeps its place and a newly set button goes at the end.
 	const hotkeyButtonOrder = useRef({});
 	const orderHotkeyButtons = (hotkey, buttonsMask) => {
 		const isSet = (value) => (buttonsMask & value) !== 0;
@@ -1227,7 +1223,7 @@ export default function SettingsPage() {
 		const added = HOTKEY_BUTTON_ORDER.filter(
 			(v) => isSet(v) && !kept.includes(v),
 		);
-		return (hotkeyButtonOrder.current[hotkey] = [...kept, ...added]);
+		return [...kept, ...added];
 	};
 
 	const [message, setMessage] = useState(null);
@@ -3337,7 +3333,7 @@ export default function SettingsPage() {
 																	<Col sm="auto">+</Col>
 																	{orderHotkeyButtons(o, values[o]?.buttonsMask).map(
 																		(maskValue, position) => (
-																			<>
+																			<Fragment key={position}>
 																				<Col sm="auto">
 																					<Form.Select
 																						name={`${o}.buttonsMask`}
@@ -3352,10 +3348,12 @@ export default function SettingsPage() {
 																							errors[o]?.buttonsMask
 																						}
 																						onChange={(e) => {
-																							// the new button takes this field's place
-																							hotkeyButtonOrder.current[o][position] = Number(
-																								e.target.value,
+																							const order = orderHotkeyButtons(
+																								o,
+																								values[o]?.buttonsMask,
 																							);
+																							order[position] = Number(e.target.value);
+																							hotkeyButtonOrder.current[o] = order;
 																							setFieldValue(
 																								`${o}.buttonsMask`,
 																								(values[o] &&
@@ -3383,7 +3381,7 @@ export default function SettingsPage() {
 																					</Form.Select>
 																				</Col>
 																				<Col sm="auto">+</Col>
-																			</>
+																			</Fragment>
 																		),
 																	)}
 																	<Col sm="auto">
@@ -3392,6 +3390,10 @@ export default function SettingsPage() {
 																			className="form-select-sm sm-1"
 																			value={0}
 																			onChange={(e) => {
+																				hotkeyButtonOrder.current[o] = [
+																					...orderHotkeyButtons(o, values[o]?.buttonsMask),
+																					Number(e.target.value),
+																				];
 																				setFieldValue(
 																					`${o}.buttonsMask`,
 																					(values[o] &&
