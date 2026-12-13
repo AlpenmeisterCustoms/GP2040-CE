@@ -9,7 +9,7 @@
 #include "enums.pb.h"
 #include "class/hid/hid.h"
 
-#define BOARD_CONFIG_LABEL "Alpenmeister"
+#define BOARD_CONFIG_LABEL "AlpenmeisterM"
 
 // Main pin mapping Configuration
 //                                                  // GP2040 | Xinput | Switch  | PS3/4/5  | Dinput | Arcade |
@@ -73,37 +73,37 @@
 #define HOTKEY_01_BUTTONS_MASK 769
 #define HOTKEY_01_DPAD_MASK 0
 #define HOTKEY_01_ACTION 15
- 
+
 // 02: S1 + S2 + B2 -> Profile 2
 #define HOTKEY_02_AUX_MASK 0
 #define HOTKEY_02_BUTTONS_MASK 770
 #define HOTKEY_02_DPAD_MASK 0
 #define HOTKEY_02_ACTION 16
- 
+
 // 03: S1 + S2 + R2 -> Profile 3
 #define HOTKEY_03_AUX_MASK 0
 #define HOTKEY_03_BUTTONS_MASK 896
 #define HOTKEY_03_DPAD_MASK 0
 #define HOTKEY_03_ACTION 17
- 
+
 // 04: S1 + S2 + B3 -> Profile 4
 #define HOTKEY_04_AUX_MASK 0
 #define HOTKEY_04_BUTTONS_MASK 772
 #define HOTKEY_04_DPAD_MASK 0
 #define HOTKEY_04_ACTION 18
- 
+
 // 05: S1 + S2 + B4 -> Profile 5
 #define HOTKEY_05_AUX_MASK 0
 #define HOTKEY_05_BUTTONS_MASK 776
 #define HOTKEY_05_DPAD_MASK 0
 #define HOTKEY_05_ACTION 71
- 
+
 // 06: S1 + S2 + R1 -> Profile 6
 #define HOTKEY_06_AUX_MASK 0
 #define HOTKEY_06_BUTTONS_MASK 800
 #define HOTKEY_06_DPAD_MASK 0
 #define HOTKEY_06_ACTION 72
- 
+
 // 07-16: unused
 #define HOTKEY_07_AUX_MASK 0
 #define HOTKEY_07_BUTTONS_MASK 0
@@ -184,7 +184,7 @@
 17, 1, 22, 12, 26, LightType::LightType_ActionButton, LightInputSource::LightInputSource_GPIO, \
 18, 1, 13, 15, 3, LightType::LightType_ActionButton, LightInputSource::LightInputSource_GPIO, \
 19, 1, 15, 15, 2, LightType::LightType_ActionButton, LightInputSource::LightInputSource_GPIO
-	
+
 // USB Passthrough Stuff
 //
 #define USB_PERIPHERAL_ENABLED 1
@@ -235,7 +235,7 @@
     {GP_ELEMENT_PIN_BUTTON, {63, 45, 7, 7, 1, 1,12, GP_SHAPE_ELLIPSE}},\
     {GP_ELEMENT_PIN_BUTTON, {90, 30, 5, 5, 1, 1,22, GP_SHAPE_ELLIPSE}},\
     {GP_ELEMENT_PIN_BUTTON, {105,30, 5, 5, 1, 1,24, GP_SHAPE_ELLIPSE}},\
-		{GP_ELEMENT_PIN_BUTTON, {120,38, 7, 7, 1, 1,26, GP_SHAPE_ELLIPSE}},\
+    {GP_ELEMENT_PIN_BUTTON, {120,38, 7, 7, 1, 1,26, GP_SHAPE_ELLIPSE}},\
     {GP_ELEMENT_PIN_BUTTON, {75, 56, 7, 6, 1, 1, 2, GP_SHAPE_ELLIPSE}}\
 }
 
