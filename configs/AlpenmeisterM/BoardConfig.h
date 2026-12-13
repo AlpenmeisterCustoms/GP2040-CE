@@ -67,7 +67,7 @@
 #define KEY_BUTTON_A1   HID_KEY_9             // A1     | Guide  | Home    | PS       | 13     | ~      |
 #define KEY_BUTTON_A2   HID_KEY_F2            // A2     | ~      | Capture | ~        | 14     | ~      |
 
-// Hotkey stuff
+// Hotkeys
 // 01: S1 + S2 + B1 -> Profile 1
 #define HOTKEY_01_AUX_MASK 0
 #define HOTKEY_01_BUTTONS_MASK 769
@@ -104,56 +104,20 @@
 #define HOTKEY_06_DPAD_MASK 0
 #define HOTKEY_06_ACTION 72
 
-// 07-16: unused
+// 07: unused
 #define HOTKEY_07_AUX_MASK 0
 #define HOTKEY_07_BUTTONS_MASK 0
 #define HOTKEY_07_DPAD_MASK 0
 #define HOTKEY_07_ACTION 0
-#define HOTKEY_08_AUX_MASK 0
-#define HOTKEY_08_BUTTONS_MASK 0
-#define HOTKEY_08_DPAD_MASK 0
-#define HOTKEY_08_ACTION 0
-#define HOTKEY_09_AUX_MASK 0
-#define HOTKEY_09_BUTTONS_MASK 0
-#define HOTKEY_09_DPAD_MASK 0
-#define HOTKEY_09_ACTION 0
-#define HOTKEY_10_AUX_MASK 0
-#define HOTKEY_10_BUTTONS_MASK 0
-#define HOTKEY_10_DPAD_MASK 0
-#define HOTKEY_10_ACTION 0
-#define HOTKEY_11_AUX_MASK 0
-#define HOTKEY_11_BUTTONS_MASK 0
-#define HOTKEY_11_DPAD_MASK 0
-#define HOTKEY_11_ACTION 0
-#define HOTKEY_12_AUX_MASK 0
-#define HOTKEY_12_BUTTONS_MASK 0
-#define HOTKEY_12_DPAD_MASK 0
-#define HOTKEY_12_ACTION 0
-#define HOTKEY_13_AUX_MASK 0
-#define HOTKEY_13_BUTTONS_MASK 0
-#define HOTKEY_13_DPAD_MASK 0
-#define HOTKEY_13_ACTION 0
-#define HOTKEY_14_AUX_MASK 0
-#define HOTKEY_14_BUTTONS_MASK 0
-#define HOTKEY_14_DPAD_MASK 0
-#define HOTKEY_14_ACTION 0
-#define HOTKEY_15_AUX_MASK 0
-#define HOTKEY_15_BUTTONS_MASK 0
-#define HOTKEY_15_DPAD_MASK 0
-#define HOTKEY_15_ACTION 0
-#define HOTKEY_16_AUX_MASK 0
-#define HOTKEY_16_BUTTONS_MASK 0
-#define HOTKEY_16_DPAD_MASK 0
-#define HOTKEY_16_ACTION 0
 
-// old LED Stuff
+// RGB LEDs
 //
 #define BOARD_LEDS_PIN 0
 #define LED_BRIGHTNESS_MAXIMUM 100
 #define LED_FORMAT LED_FORMAT_GRB
 #define LEDS_PROFILE0_BASE_ANIMATION_INDEX AnimationNonPressedEffects::AnimationNonPressedEffects_EFFECT_RAINBOW_SYNCED
 
-// New LED Stuff
+// LED layout
 //
 // Data format = {first led index, leds on this light, xcoord, ycoord, GPIO pin/case light Index, Type, input source}
 // LED order list
@@ -185,19 +149,19 @@
 18, 1, 13, 15, 3, LightType::LightType_ActionButton, LightInputSource::LightInputSource_GPIO, \
 19, 1, 15, 15, 2, LightType::LightType_ActionButton, LightInputSource::LightInputSource_GPIO
 
-// USB Passthrough Stuff
+// USB passthrough
 //
 #define USB_PERIPHERAL_ENABLED 1
 #define USB_PERIPHERAL_PIN_DPLUS 29
 #define USB_PERIPHERAL_PIN_ORDER 1
 
-// Button Stuff
+// Input defaults
 //
 #define DEFAULT_SOCD_MODE SOCD_MODE_NEUTRAL
 #define DEFAULT_INPUT_MODE_B4 INPUT_MODE_PS5
 #define DEFAULT_PS5AUTHENTICATION_TYPE INPUT_MODE_AUTH_TYPE_USB
 
-// Display Stuff
+// Display
 //
 #define HAS_I2C_DISPLAY 1
 #define I2C1_ENABLED 1
