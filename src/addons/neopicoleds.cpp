@@ -263,6 +263,21 @@ void NeoPicoLEDAddon::setup() {
 
 	EventManager::getInstance().registerEventHandler(GP_EVENT_SYSTEM_REBOOT, GPEVENT_CALLBACK(this->handleSystemReboot(event)), this);
 
+	// LED actions in hotkey slots arrive as events and replace the stock S1 + S2 combos
+	const HotkeyOptions & hotkeyOptions = Storage::getInstance().getHotkeyOptions();
+	const HotkeyEntry * hotkeySlots[] = {
+		&hotkeyOptions.hotkey01, &hotkeyOptions.hotkey02, &hotkeyOptions.hotkey03, &hotkeyOptions.hotkey04,
+		&hotkeyOptions.hotkey05, &hotkeyOptions.hotkey06, &hotkeyOptions.hotkey07, &hotkeyOptions.hotkey08,
+		&hotkeyOptions.hotkey09, &hotkeyOptions.hotkey10, &hotkeyOptions.hotkey11, &hotkeyOptions.hotkey12,
+		&hotkeyOptions.hotkey13, &hotkeyOptions.hotkey14, &hotkeyOptions.hotkey15, &hotkeyOptions.hotkey16,
+	};
+	ledHotkeysAssigned = false;
+	for (const HotkeyEntry * hotkey : hotkeySlots) {
+		if (Gamepad::isLedHotkeyAction(static_cast<GamepadHotkey>(hotkey->action)))
+			ledHotkeysAssigned = true;
+	}
+	EventManager::getInstance().registerEventHandler(GP_EVENT_LED_HOTKEY, GPEVENT_CALLBACK(this->handleLEDHotkey(event)), this);
+
 	// Host Lighting reads this layout while its interface exists; it is
 	// final before core 0 starts USB
 	HostLighting::getInstance().registerLights(RGBLights, (uint16_t)(1000 / intervalMS));
@@ -335,7 +350,9 @@ void NeoPicoLEDAddon::process()
     }
 
 	//Check for button combos that change animation settings
-	GamepadHotkey action = ProcessAnimationHotkeys(gamepad);
+	GamepadHotkey action = ledHotkeysAssigned
+		? TakeHotkeySlotAction()
+		: ProcessAnimationHotkeys(gamepad);
 	AnimStation.HandleEvent(action);
 
 	//Check each light's own input (GPIO pin or HE sensor) so inputs sharing a gamepad button light separately
@@ -949,6 +966,21 @@ GamepadHotkey NeoPicoLEDAddon::ProcessAnimationHotkeys(Gamepad *gamepad)
 void NeoPicoLEDAddon::handleSystemReboot(GPEvent* e) {
 	neopico.Clear();
 	neopico.Show();
+}
+
+void NeoPicoLEDAddon::handleLEDHotkey(GPEvent* e) {
+	hotkeySlotAction = ((GPLEDHotkeyEvent*)e)->action;
+	__dmb();
+	hotkeySlotCount = hotkeySlotCount + 1;
+}
+
+GamepadHotkey NeoPicoLEDAddon::TakeHotkeySlotAction() {
+	uint32_t count = hotkeySlotCount;
+	if (count == hotkeySlotCountHandled)
+		return HOTKEY_LEDS_NONE;
+	__dmb();
+	hotkeySlotCountHandled = count;
+	return hotkeySlotAction;
 }
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////

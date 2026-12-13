@@ -148,6 +148,11 @@ public:
 	void setSOCDMode(SOCDMode socdMode);
 	void setDpadMode(DpadMode dpadMode) { options.dpadMode = dpadMode; }
 
+	static bool isLedHotkeyAction(GamepadHotkey action) {
+		return (action >= HOTKEY_LEDS_PROFILE_UP && action <= HOTKEY_LEDS_BRIGHTNESS_DOWN) ||
+			(action >= HOTKEY_LEDS_PROFILE_1 && action <= HOTKEY_LEDS_OFF);
+	}
+
 	GamepadState state;
 	GamepadState turboState;
 	GamepadAuxState auxState;

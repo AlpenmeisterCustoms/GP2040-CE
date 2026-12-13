@@ -551,8 +551,19 @@ public:
 private:
 	void configureLEDs();
 	void handleSystemReboot(GPEvent* e);
+	void handleLEDHotkey(GPEvent* e);
 
 	GamepadHotkey ProcessAnimationHotkeys(Gamepad *gamepad);
+	GamepadHotkey TakeHotkeySlotAction();
+
+	//true if any hotkey slot holds an LED action; the slots then replace the stock S1 + S2 combos
+	bool ledHotkeysAssigned = false;
+
+	//LED action from a hotkey slot. Written on core 0 by the event handler and read on core 1 in process(),
+	//so the action is published first and the counter tells core 1 that a new press arrived.
+	volatile GamepadHotkey hotkeySlotAction = HOTKEY_LEDS_NONE;
+	volatile uint32_t hotkeySlotCount = 0;
+	uint32_t hotkeySlotCountHandled = 0;
 
 	//Light non button/case lights if they are in RGB mode
 	void UpdateTurboLED();
