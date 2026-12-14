@@ -104,11 +104,35 @@
 #define HOTKEY_06_DPAD_MASK 0
 #define HOTKEY_06_ACTION 72
 
-// 07: unused
+// 07: S1 + S2 + L3 -> LEDs off
 #define HOTKEY_07_AUX_MASK 0
-#define HOTKEY_07_BUTTONS_MASK 0
+#define HOTKEY_07_BUTTONS_MASK 1792
 #define HOTKEY_07_DPAD_MASK 0
-#define HOTKEY_07_ACTION 0
+#define HOTKEY_07_ACTION 105
+
+// 08: S1 + S2 + Left -> LED profile 1
+#define HOTKEY_08_AUX_MASK 0
+#define HOTKEY_08_BUTTONS_MASK 768
+#define HOTKEY_08_DPAD_MASK 4
+#define HOTKEY_08_ACTION 101
+
+// 09: S1 + S2 + Down -> LED profile 2
+#define HOTKEY_09_AUX_MASK 0
+#define HOTKEY_09_BUTTONS_MASK 768
+#define HOTKEY_09_DPAD_MASK 2
+#define HOTKEY_09_ACTION 102
+
+// 10: S1 + S2 + Right -> LED profile 3
+#define HOTKEY_10_AUX_MASK 0
+#define HOTKEY_10_BUTTONS_MASK 768
+#define HOTKEY_10_DPAD_MASK 8
+#define HOTKEY_10_ACTION 103
+
+// 11: S1 + S2 + Up -> LED profile 4
+#define HOTKEY_11_AUX_MASK 0
+#define HOTKEY_11_BUTTONS_MASK 768
+#define HOTKEY_11_DPAD_MASK 1
+#define HOTKEY_11_ACTION 104
 
 // RGB LEDs
 //
