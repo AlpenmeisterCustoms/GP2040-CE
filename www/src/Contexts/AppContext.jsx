@@ -276,6 +276,21 @@ export const AppContextProvider = ({ children, ...props }) => {
 		_setSavedLanguage(savedLanguage);
 	};
 
+	const [savedHotkeyButtonOrder, _setSavedHotkeyButtonOrder] = useState(() => {
+		try {
+			return JSON.parse(localStorage.getItem('hotkeyButtonOrder')) || {};
+		} catch {
+			return {};
+		}
+	});
+	const setSavedHotkeyButtonOrder = (hotkeyButtonOrder) => {
+		localStorage.setItem(
+			'hotkeyButtonOrder',
+			JSON.stringify(hotkeyButtonOrder),
+		);
+		_setSavedHotkeyButtonOrder(hotkeyButtonOrder);
+	};
+
 	const [loading, setLoading] = useState(false);
 
 	return (
@@ -304,6 +319,8 @@ export const AppContextProvider = ({ children, ...props }) => {
 				setSavedColorScheme,
 				savedLanguage,
 				setSavedLanguage,
+				savedHotkeyButtonOrder,
+				setSavedHotkeyButtonOrder,
 				loading,
 				setLoading,
 			}}
