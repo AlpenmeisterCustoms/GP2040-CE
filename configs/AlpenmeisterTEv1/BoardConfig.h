@@ -9,7 +9,7 @@
 #include "enums.pb.h"
 #include "class/hid/hid.h"
 
-#define BOARD_CONFIG_LABEL "AlpenmeisterTE"
+#define BOARD_CONFIG_LABEL "AlpenmeisterTEv1"
 
 // Hall Effect Button Configuration & Mapping
 //
@@ -23,23 +23,24 @@
 
 #define HETRIGGER_DEFAULT_IDLE 2400
 #define HETRIGGER_DEFAULT_ACTIVE 3000
-#define HETRIGGER_DEFAULT_MAX 3600
+#define HETRIGGER_DEFAULT_PRESSED 3600
 
-#define HETRIGGER_HE0_ACTION GpioAction::BUTTON_PRESS_R3
-#define HETRIGGER_HE1_ACTION GpioAction::BUTTON_PRESS_R1
-#define HETRIGGER_HE2_ACTION GpioAction::BUTTON_PRESS_B4
-#define HETRIGGER_HE3_ACTION GpioAction::BUTTON_PRESS_B3
-#define HETRIGGER_HE4_ACTION GpioAction::BUTTON_PRESS_L1
-#define HETRIGGER_HE5_ACTION GpioAction::BUTTON_PRESS_R2
-#define HETRIGGER_HE6_ACTION GpioAction::BUTTON_PRESS_B2
-#define HETRIGGER_HE7_ACTION GpioAction::BUTTON_PRESS_B1
-
+// HE channel order of the TEv1 board (taken from a working TEv1)
+#define HETRIGGER_HE0_ACTION GpioAction::BUTTON_PRESS_UP
+#define HETRIGGER_HE1_ACTION GpioAction::BUTTON_PRESS_B3
+#define HETRIGGER_HE2_ACTION GpioAction::BUTTON_PRESS_B2
+#define HETRIGGER_HE3_ACTION GpioAction::BUTTON_PRESS_B1
+#define HETRIGGER_HE4_ACTION GpioAction::BUTTON_PRESS_R3
+#define HETRIGGER_HE5_ACTION GpioAction::BUTTON_PRESS_LEFT
+#define HETRIGGER_HE6_ACTION GpioAction::BUTTON_PRESS_R1
+#define HETRIGGER_HE7_ACTION GpioAction::NONE
 #define HETRIGGER_HE8_ACTION GpioAction::BUTTON_PRESS_L2
-#define HETRIGGER_HE9_ACTION GpioAction::BUTTON_PRESS_UP
-#define HETRIGGER_HE10_ACTION GpioAction::BUTTON_PRESS_LEFT
-#define HETRIGGER_HE11_ACTION GpioAction::BUTTON_PRESS_DOWN
-#define HETRIGGER_HE12_ACTION GpioAction::BUTTON_PRESS_RIGHT
-#define HETRIGGER_HE13_ACTION GpioAction::BUTTON_PRESS_L3
+#define HETRIGGER_HE9_ACTION GpioAction::BUTTON_PRESS_DOWN
+#define HETRIGGER_HE10_ACTION GpioAction::BUTTON_PRESS_R2
+#define HETRIGGER_HE11_ACTION GpioAction::BUTTON_PRESS_B4
+#define HETRIGGER_HE12_ACTION GpioAction::BUTTON_PRESS_L3
+#define HETRIGGER_HE13_ACTION GpioAction::BUTTON_PRESS_RIGHT
+#define HETRIGGER_HE14_ACTION GpioAction::BUTTON_PRESS_L1
 
 // Main Pin Mapping Configuration
 //                                                  // GP2040 | Xinput | Switch  | PS3/4/5  | Dinput | Arcade |
@@ -99,26 +100,46 @@
 #define KEY_BUTTON_A2   HID_KEY_F2            // A2     | ~      | Capture | ~        | 14     | ~      |
 #define KEY_BUTTON_FN   -1                    // Hotkey Function                                        |
 
-// LED Stuff
+// RGB LEDs
 //
-//#define BOARD_LEDS_PIN 0
-//#define BUTTON_LAYOUT BUTTON_LAYOUT_STICKLESS
+#define BOARD_LEDS_PIN 0
 #define LED_BRIGHTNESS_MAXIMUM 20
-#define LED_BRIGHTNESS_STEPS 5
 #define LED_FORMAT LED_FORMAT_GRB
-//#define LEDS_PER_PIXEL 14
-//#define LEDS_BASE_ANIMATION_INDEX 1
-//#define LEDS_BUTTON_A2 0
 
-//#define CASE_RGB_TYPE CASE_RGB_TYPE_AMBIENT
-//#define CASE_RGB_INDEX 14
-//#define CASE_RGB_COUNT 8
-//#define CASE_RGB_COLOR ColorWhite
-
-//#define PLED_TYPE PLED_TYPE_RGB
-//#define PLED1_PIN 33
-//#define PLED2_PIN 34
-//#define PLED_COLOR ColorGreen
+// LED layout
+//
+// Data format = {first led index, leds on this light, xcoord, ycoord, HE channel/case light index, Type, input source}
+// The button LEDs follow the HE channel order of the board: LED n lights up with HE channel n.
+// LED order list
+// UP, B3, B2, B1, R3, LEFT, R1, CASE
+// L2, DOWN, R2, B4, L3, RIGHT, L1
+// CASE, CASE, CASE, CASE, CASE, CASE, CASE
+//
+#define LIGHT_DATA_NAME_DEFAULT "Butterfly"
+#define LIGHT_DATA_SIZE_DEFAULT 22
+#define LIGHT_DATA_DEFAULT \
+0, 1, 13, 15, 0, LightType::LightType_ActionButton, LightInputSource::LightInputSource_HallEffect, \
+1, 1, 16, 10, 1, LightType::LightType_ActionButton, LightInputSource::LightInputSource_HallEffect, \
+2, 1, 18, 11, 2, LightType::LightType_ActionButton, LightInputSource::LightInputSource_HallEffect, \
+3, 1, 16, 12, 3, LightType::LightType_ActionButton, LightInputSource::LightInputSource_HallEffect, \
+4, 1, 22, 10, 4, LightType::LightType_ActionButton, LightInputSource::LightInputSource_HallEffect, \
+5, 1, 8, 9, 5, LightType::LightType_ActionButton, LightInputSource::LightInputSource_HallEffect, \
+6, 1, 20, 9, 6, LightType::LightType_ActionButton, LightInputSource::LightInputSource_HallEffect, \
+7, 1, 4, 18, 0, LightType::LightType_Case, LightInputSource::LightInputSource_GPIO, \
+8, 1, 15, 15, 8, LightType::LightType_ActionButton, LightInputSource::LightInputSource_HallEffect, \
+9, 1, 10, 9, 9, LightType::LightType_ActionButton, LightInputSource::LightInputSource_HallEffect, \
+10, 1, 20, 11, 10, LightType::LightType_ActionButton, LightInputSource::LightInputSource_HallEffect, \
+11, 1, 18, 9, 11, LightType::LightType_ActionButton, LightInputSource::LightInputSource_HallEffect, \
+12, 1, 6, 10, 12, LightType::LightType_ActionButton, LightInputSource::LightInputSource_HallEffect, \
+13, 1, 12, 10, 13, LightType::LightType_ActionButton, LightInputSource::LightInputSource_HallEffect, \
+14, 1, 14, 11, 14, LightType::LightType_ActionButton, LightInputSource::LightInputSource_HallEffect, \
+15, 1, 7, 18, 1, LightType::LightType_Case, LightInputSource::LightInputSource_GPIO, \
+16, 1, 10, 18, 2, LightType::LightType_Case, LightInputSource::LightInputSource_GPIO, \
+17, 1, 13, 18, 3, LightType::LightType_Case, LightInputSource::LightInputSource_GPIO, \
+18, 1, 16, 18, 4, LightType::LightType_Case, LightInputSource::LightInputSource_GPIO, \
+19, 1, 19, 18, 5, LightType::LightType_Case, LightInputSource::LightInputSource_GPIO, \
+20, 1, 22, 18, 6, LightType::LightType_Case, LightInputSource::LightInputSource_GPIO, \
+21, 1, 25, 18, 7, LightType::LightType_Case, LightInputSource::LightInputSource_GPIO
 
 // Display Stuff
 //
