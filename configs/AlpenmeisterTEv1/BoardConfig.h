@@ -105,18 +105,20 @@
 #define BOARD_LEDS_PIN 0
 #define LED_BRIGHTNESS_MAXIMUM 20
 #define LED_FORMAT LED_FORMAT_GRB
+#define PLED_TYPE PLED_TYPE_RGB
 
 // LED layout
 //
 // Data format = {first led index, leds on this light, xcoord, ycoord, HE channel/case light index, Type, input source}
-// The button LEDs follow the HE channel order of the board: LED n lights up with HE channel n.
+// The 14 button LEDs follow the HE channel order of the board (HE7 is not used and has no LED).
 // LED order list
-// UP, B3, B2, B1, R3, LEFT, R1, CASE
+// UP, B3, B2, B1, R3, LEFT, R1
 // L2, DOWN, R2, B4, L3, RIGHT, L1
-// CASE, CASE, CASE, CASE, CASE, CASE, CASE
+// CASE 1-8
+// PLAYER 1, PLAYER 2
 //
 #define LIGHT_DATA_NAME_DEFAULT "Butterfly"
-#define LIGHT_DATA_SIZE_DEFAULT 22
+#define LIGHT_DATA_SIZE_DEFAULT 24
 #define LIGHT_DATA_DEFAULT \
 0, 1, 13, 15, 0, LightType::LightType_ActionButton, LightInputSource::LightInputSource_HallEffect, \
 1, 1, 16, 10, 1, LightType::LightType_ActionButton, LightInputSource::LightInputSource_HallEffect, \
@@ -125,21 +127,23 @@
 4, 1, 22, 10, 4, LightType::LightType_ActionButton, LightInputSource::LightInputSource_HallEffect, \
 5, 1, 8, 9, 5, LightType::LightType_ActionButton, LightInputSource::LightInputSource_HallEffect, \
 6, 1, 20, 9, 6, LightType::LightType_ActionButton, LightInputSource::LightInputSource_HallEffect, \
-7, 1, 4, 18, 0, LightType::LightType_Case, LightInputSource::LightInputSource_GPIO, \
-8, 1, 15, 15, 8, LightType::LightType_ActionButton, LightInputSource::LightInputSource_HallEffect, \
-9, 1, 10, 9, 9, LightType::LightType_ActionButton, LightInputSource::LightInputSource_HallEffect, \
-10, 1, 20, 11, 10, LightType::LightType_ActionButton, LightInputSource::LightInputSource_HallEffect, \
-11, 1, 18, 9, 11, LightType::LightType_ActionButton, LightInputSource::LightInputSource_HallEffect, \
-12, 1, 6, 10, 12, LightType::LightType_ActionButton, LightInputSource::LightInputSource_HallEffect, \
-13, 1, 12, 10, 13, LightType::LightType_ActionButton, LightInputSource::LightInputSource_HallEffect, \
-14, 1, 14, 11, 14, LightType::LightType_ActionButton, LightInputSource::LightInputSource_HallEffect, \
+7, 1, 15, 15, 8, LightType::LightType_ActionButton, LightInputSource::LightInputSource_HallEffect, \
+8, 1, 10, 9, 9, LightType::LightType_ActionButton, LightInputSource::LightInputSource_HallEffect, \
+9, 1, 20, 11, 10, LightType::LightType_ActionButton, LightInputSource::LightInputSource_HallEffect, \
+10, 1, 18, 9, 11, LightType::LightType_ActionButton, LightInputSource::LightInputSource_HallEffect, \
+11, 1, 6, 10, 12, LightType::LightType_ActionButton, LightInputSource::LightInputSource_HallEffect, \
+12, 1, 12, 10, 13, LightType::LightType_ActionButton, LightInputSource::LightInputSource_HallEffect, \
+13, 1, 14, 11, 14, LightType::LightType_ActionButton, LightInputSource::LightInputSource_HallEffect, \
+14, 1, 4, 18, 0, LightType::LightType_Case, LightInputSource::LightInputSource_GPIO, \
 15, 1, 7, 18, 1, LightType::LightType_Case, LightInputSource::LightInputSource_GPIO, \
 16, 1, 10, 18, 2, LightType::LightType_Case, LightInputSource::LightInputSource_GPIO, \
 17, 1, 13, 18, 3, LightType::LightType_Case, LightInputSource::LightInputSource_GPIO, \
 18, 1, 16, 18, 4, LightType::LightType_Case, LightInputSource::LightInputSource_GPIO, \
 19, 1, 19, 18, 5, LightType::LightType_Case, LightInputSource::LightInputSource_GPIO, \
 20, 1, 22, 18, 6, LightType::LightType_Case, LightInputSource::LightInputSource_GPIO, \
-21, 1, 25, 18, 7, LightType::LightType_Case, LightInputSource::LightInputSource_GPIO
+21, 1, 25, 18, 7, LightType::LightType_Case, LightInputSource::LightInputSource_GPIO, \
+22, 1, 13, 0, 31, LightType::LightType_Player1Light, LightInputSource::LightInputSource_GPIO, \
+23, 1, 14, 0, 31, LightType::LightType_Player2Light, LightInputSource::LightInputSource_GPIO
 
 // Display Stuff
 //
