@@ -139,6 +139,11 @@
 #define LED_FORMAT LED_FORMAT_GRB
 #define PLED_TYPE PLED_TYPE_RGB
 
+// The player LEDs take their color from the case color list of the LED profile.
+// Profiles 1 and 4 default to black there, which would keep the player LEDs dark.
+#define LEDS_PROFILE0_STATIC_COLOR_CASE ColorIndexWhite
+#define LEDS_PROFILE3_STATIC_COLOR_CASE ColorIndexWhite
+
 // LED layout
 //
 // Data format = {first led index, leds on this light, xcoord, ycoord, HE channel/case light index, Type, input source}
