@@ -2,9 +2,9 @@ name: CMake
 
 on:
   push:
-    branches: ["main"]
+    branches: ["main", "release-v0.8.0"]
   pull_request:
-    branches: ["main"]
+    branches: ["main", "release-v0.8.0"]
   #  pull_request_target:
   #    branches: [ "main" ]
   workflow_dispatch:
@@ -16,104 +16,10 @@ on:
         options:
           - ""
           - AlpenmeisterMv2
+          - AlpenmeisterS
           - AlpenmeisterTEv1
-          - ARCController
-          - Blank
-          - Pico
-          - PicoW
-          - Pico2
-          - BentoBox
-          - OMNIFightCardv1
-          - OMNIFightCardv2
-          - FlatboxRev4
-          - FlatboxRev5
-          - FlatboxRev5RGB
-          - FlatboxRev5USBPassthrough
-          - FlatboxRev5Southpaw
-          - FlatboxRev8
-          - Granola
-          - GranolaBeacon
-          - AdafruitKB2040
-          - KeyboardConverter
-          - Haute42COSMOXB16
-          - Haute42COSMOXC16
-          - Haute42COSMOXC16S
-          - Haute42COSMOXCAS
-          - Haute42COSMOXCASAnalog
-          - Haute42COSMOXCASLite
-          - Haute42COSMOXCAT
-          - Haute42COSMOXE16
-          - Haute42COSMOXG12
-          - Haute42COSMOXG13
-          - Haute42COSMOXG16
-          - Haute42COSMOXM12Plus
-          - Haute42COSMOXM13
-          - Haute42COSMOXM16
-          - Haute42COSMOXM16Plus
-          - Haute42COSMOXMLite
-          - Haute42COSMOXMini
-          - Haute42COSMOXMUltra
-          - Haute42COSMOXMUltraGen2
-          - Haute42COSMOXP12
-          - Haute42COSMOXR16
-          - Haute42COSMOXS13
-          - Haute42COSMOXS16
-          - Haute42COSMOXT12
-          - Haute42COSMOXT13
-          - Haute42COSMOXT16
-          - Haute42COSMOXU12
-          - Haute42COSMOXU16
-          - Haute42COSMOXV16
-          - Haute42COSMOXX
-          - Haute42COSMOXXAnalog
-          - Haute42COSMOXXMove
-          - Liatris
-          - MavercadeKeebBrawler02MXRRev2
-          - MavercadeKeebBrawler02MXRev2
-          - MavercadeKeebBrawler03MXRev2
-          - MavercadeKeebBrawler04MXRev2
-          - MavercadeKeebBrawler04Rev3
-          - MavercadeKeebBrawler05Rev3
-          - MavercadeKeebFighter02Rev2
-          - MavercadeKeebFighter03Rev2
-          - MavercadeKeebFighter04Rev2
-          - MavercadeKeebFighter04Rev3
-          - MavercadeKeebFighterPlusS3Rev2
-          - MavercadeKeebFighterPlusS4Rev2
-          - MavercadeKeebFighterS3Rev3
-          - MavercadeKeebFighterS4Rev3
-          - MavercadeKeebFighterS5Rev3
-          - MavercadeNanoFighter
-          - MavercadeRev1
-          - MiSTercadeV2
-          - OpenCore0
-          - OpenCore0MIXUP
-          - OpenCore0WASD
-          - OSUMGP-RP2040
-          - PicoFightingBoard
-          - PimoroniPicoPlus2
-          - PXPGamepad
-          - ReflexCtrlGenesis6
-          - ReflexCtrlNES
-          - ReflexCtrlSaturn
-          - ReflexCtrlSNES
-          - ReflexCtrlVB
-          - ReflexEncodeV1.2
-          - ReflexEncodeV2.0
-          - RP2040AdvancedBreakoutBoard
-          - RP2040AdvancedBreakoutBoardUSBPassthrough
-          - RP2040MiniBreakoutBoard
-          - RP2040MiniBreakoutBoardUSBPassthrough
-          - SeeedXIAORP2040
-          - SparkFunProMicro
-          - SparkFunProMicroRP2350
-          - SpeedyLabsSplitFoxHEMix
-          - SpeedyLabsSplitFoxHE
-          - SpeedyLabsLightFox
-          - WaveshareZero
-          - WaveshareRP2350BPlusW
-          - SGFDevices
-          - ZeroRhythm
+          - MeisterboardZero
+          - MeisterConverter
 
 env:
   BUILD_TYPE: Release
@@ -139,7 +45,7 @@ jobs:
     runs-on: ubuntu-22.04
     strategy:
       matrix:
-        GP2040_BOARDCONFIG: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.board_config != '' && fromJSON(format('["{0}"]', github.event.inputs.board_config)) || fromJSON(needs.build-config-list.outputs.matrix) }}
+        GP2040_BOARDCONFIG: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.board_config != '' && fromJSON(format('["{0}"]', github.event.inputs.board_config)) || fromJSON('["AlpenmeisterMv2", "AlpenmeisterS", "AlpenmeisterTEv1", "MeisterboardZero", "MeisterConverter"]') }}
     steps:
       - name: Setup cmake
         uses: jwlawson/actions-setup-cmake@v2
