@@ -828,6 +828,28 @@ void Gamepad::processHotkeyAction(GamepadHotkey action) {
 				reqSave = true;
 			}
 			break;
+		case HOTKEY_LOAD_HE_PROFILE_1:
+		case HOTKEY_LOAD_HE_PROFILE_2:
+		case HOTKEY_LOAD_HE_PROFILE_3:
+		case HOTKEY_LOAD_HE_PROFILE_4:
+			if (action != lastAction) {
+				if (Storage::getInstance().setHETriggerProfile(action - HOTKEY_LOAD_HE_PROFILE_1 + 1)) {
+					reqSave = true;
+				}
+			}
+			break;
+		case HOTKEY_NEXT_HE_PROFILE:
+			if (action != lastAction) {
+				Storage::getInstance().nextHETriggerProfile();
+				reqSave = true;
+			}
+			break;
+		case HOTKEY_PREVIOUS_HE_PROFILE:
+			if (action != lastAction) {
+				Storage::getInstance().previousHETriggerProfile();
+				reqSave = true;
+			}
+			break;
 		case HOTKEY_TURBO_COUNT_UP:
 			if (action != lastAction) {
 				TurboOptions &turboOptions = Storage::getInstance().getAddonOptions().turboOptions;

@@ -89,12 +89,18 @@ void HETriggerAddon::setup() {
         heRapidTriggerReset(triggerState[i]);
     }
 
+    lastProfileNumber = options.profileNumber;
+    initSmoothing();
+}
+
+void HETriggerAddon::initSmoothing() {
+    const HETriggerOptions & options = Storage::getInstance().getAddonOptions().heTriggerOptions;
     if ( options.emaSmoothing == 1 ) {
         Pin_t lastADCSelected = -1;
         // Read all ADC values once
         for(int i = 0; i < 32; i++) {
             // Ignore triggers with no actions
-            if (options.triggers[i].action == -10 )
+            if (Storage::getInstance().getHETriggerAction(i) == GpioAction::NONE )
                 continue;
             mux = (i / options.muxChannels);
             // Ignore triggers past the configured multiplexers or on one without an ADC pin
@@ -139,12 +145,17 @@ void HETriggerAddon::configModeProcess() {
 void HETriggerAddon::scan(bool applyActions) {
     Gamepad * gamepad = Storage::getInstance().GetGamepad();
     HETriggerOptions & options = Storage::getInstance().getAddonOptions().heTriggerOptions;
+    if ( options.profileNumber != lastProfileNumber ) {
+        lastProfileNumber = options.profileNumber;
+        initSmoothing();
+    }
     // Other ADC users can change the selected input between scans.
     Pin_t lastADCSelected = ADC_BASE_PIN + adc_get_selected_input();
     gamepad->state.heTriggers = 0;
     for (uint8_t he = 0; he < 32; he++) {
+        const GpioAction action = Storage::getInstance().getHETriggerAction(he);
         // Ignore triggers with no actions
-        if (options.triggers[he].action == -10 )
+        if (action == GpioAction::NONE )
             continue;
         mux = (he / options.muxChannels);
         // Ignore triggers past the configured multiplexers or on one without an ADC pin
@@ -187,7 +198,7 @@ void HETriggerAddon::scan(bool applyActions) {
             gamepad->state.heTriggers |= (1u << he);
             if (!applyActions)
                 continue;
-            switch (options.triggers[he].action) {
+            switch (action) {
                 case GpioAction::BUTTON_PRESS_UP: gamepad->pressDpad(GAMEPAD_MASK_UP); break;
                 case GpioAction::BUTTON_PRESS_DOWN: gamepad->pressDpad(GAMEPAD_MASK_DOWN); break;
                 case GpioAction::BUTTON_PRESS_LEFT: gamepad->pressDpad(GAMEPAD_MASK_LEFT); break;
@@ -237,7 +248,7 @@ void HETriggerAddon::scan(bool applyActions) {
                 case GpioAction::MENU_NAVIGATION_BACK:
                 case GpioAction::MENU_NAVIGATION_TOGGLE:
                     if (!wasActive) {
-                        EventManager::getInstance().triggerEvent(new GPMenuNavigateEvent(options.triggers[he].action));
+                        EventManager::getInstance().triggerEvent(new GPMenuNavigateEvent(action));
                     }
                     break;
                 default: break;

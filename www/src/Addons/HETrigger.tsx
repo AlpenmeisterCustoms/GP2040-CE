@@ -6,6 +6,8 @@ import {
 	FormCheck,
 	InputGroup,
 	Row,
+	Tab,
+	Tabs,
 } from 'react-bootstrap';
 
 import { FormikErrors } from 'formik';
@@ -157,9 +159,12 @@ const TriggerActionsForm = ({
 }: TriggerActionsFormTypes) => {
 	const setHETrigger = useHETriggerStore((state) => state.setHETrigger);
 	const saveHETriggers = useHETriggerStore((state) => state.saveHETriggers);
+	const profiles = useHETriggerStore((state) => state.profiles);
+	const setHEProfile = useHETriggerStore((state) => state.setHEProfile);
 
 	const { buttonLabels } = useContext(AppContext);
 	const [saveMessage, setSaveMessage] = useState('');
+	const [selectedProfile, setSelectedProfile] = useState(0);
 	const [showModal, setShowModal] = useState(false);
 	const [calibrationTarget, setCalibrationTarget] = useState(0);
 	const [calibrateAllLoop, setCalibrateAllLoop] = useState(false);
@@ -178,6 +183,20 @@ const TriggerActionsForm = ({
 		return buttonName && buttonName !== '-'
 			? buttonName
 			: t(`PinMapping:actions.${option.label}`);
+	};
+	const profile = profiles[selectedProfile - 1];
+	const getAction = (key: number) =>
+		profile ? profile.actions[key] : triggers[key].action;
+	const setAction = (key: number, action: PinActionValues) => {
+		if (profile) {
+			setHEProfile(selectedProfile - 1, {
+				actions: profile.actions.map((current, i) =>
+					i === key ? action : current,
+				),
+			});
+		} else {
+			setHETrigger({ id: key, ...triggers[key], action });
+		}
 	};
 	const hasCalibrationTargets =
 		triggers.filter(
@@ -224,6 +243,45 @@ const TriggerActionsForm = ({
 						{t('HETrigger:quick-calibration-button')}
 					</Button>
 				</div>
+				<Tabs
+					activeKey={selectedProfile}
+					onSelect={(eventKey) => setSelectedProfile(Number(eventKey))}
+					className="mt-3"
+				>
+					{[0, ...profiles.map((_, i) => i + 1)].map((index) => (
+						<Tab
+							key={`he-profile-${index}`}
+							eventKey={index}
+							title={t('PinMapping:profile-label-default', {
+								profileNumber: index + 1,
+							})}
+						/>
+					))}
+				</Tabs>
+				{profile && (
+					<div className="d-flex align-items-center gap-3 mt-3">
+						<FormCheck
+							type="switch"
+							id="HEProfileEnabled"
+							label={t('Common:switch-enabled')}
+							checked={Boolean(profile.enabled)}
+							onChange={(e) =>
+								setHEProfile(selectedProfile - 1, { enabled: e.target.checked })
+							}
+						/>
+						<Button
+							type="button"
+							size="sm"
+							onClick={() =>
+								setHEProfile(selectedProfile - 1, {
+									actions: triggers.map(({ action }) => action),
+								})
+							}
+						>
+							{t('PinMapping:profile-copy-base')}
+						</Button>
+					</div>
+				)}
 				{Array.from({ length: getMuxCount(muxChannels) }, (_, i) => (
 					<div
 						key={`he-trigger-item-${i}`}
@@ -266,15 +324,13 @@ const TriggerActionsForm = ({
 												isClearable
 												isSearchable
 												options={options}
-												value={getOption(triggers[key], triggers[key].action)}
+												value={getOption(triggers[key], getAction(key))}
 												getOptionLabel={getActionLabel}
 												onChange={(change) =>
-													setHETrigger({
-														id: key,
-														...triggers[key],
-														action:
-															change?.value === undefined ? -10 : change.value,
-													})
+													setAction(
+														key,
+														change?.value === undefined ? -10 : change.value,
+													)
 												}
 											/>
 											<Button
@@ -285,7 +341,7 @@ const TriggerActionsForm = ({
 													setCalibrationTarget(key);
 													setCalibrateAllLoop(false);
 												}}
-												disabled={triggers[key].action === -10}
+												disabled={getAction(key) === -10}
 												className="d-flex flex-shrink-0"
 											>
 												🧲

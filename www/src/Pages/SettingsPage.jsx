@@ -825,6 +825,12 @@ const HOTKEY_ACTIONS = [
 	{ labelKey: 'hotkey-actions.absolute-analog-7', value: 98 },
 	{ labelKey: 'hotkey-actions.absolute-analog-8', value: 99 },
 	{ labelKey: 'hotkey-actions.absolute-analog-9', value: 100 },
+	{ labelKey: 'hotkey-actions.load-he-profile-1', value: 106 },
+	{ labelKey: 'hotkey-actions.load-he-profile-2', value: 107 },
+	{ labelKey: 'hotkey-actions.load-he-profile-3', value: 108 },
+	{ labelKey: 'hotkey-actions.load-he-profile-4', value: 109 },
+	{ labelKey: 'hotkey-actions.next-he-profile', value: 110 },
+	{ labelKey: 'hotkey-actions.previous-he-profile', value: 111 },
 ];
 
 const FORCED_SETUP_MODES = [

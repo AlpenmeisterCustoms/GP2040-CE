@@ -100,6 +100,48 @@ void Storage::previousProfile()
 	}
 }
 
+bool Storage::setHETriggerProfile(const uint32_t profileNum)
+{
+	HETriggerOptions& options = config.addonOptions.heTriggerOptions;
+	if (profileNum < 1 || profileNum > options.profiles_count + 1u)
+		return false;
+	if (profileNum > 1 && !options.profiles[profileNum-2].enabled)
+		return false;
+
+	options.profileNumber = profileNum;
+	return true;
+}
+
+void Storage::nextHETriggerProfile()
+{
+	const HETriggerOptions& options = config.addonOptions.heTriggerOptions;
+	uint32_t profileCeiling = options.profiles_count + 1;
+	uint32_t requestedProfile = (options.profileNumber % profileCeiling) + 1;
+	while (!setHETriggerProfile(requestedProfile)) {
+		requestedProfile = (requestedProfile % profileCeiling) + 1;
+	}
+}
+
+void Storage::previousHETriggerProfile()
+{
+	const HETriggerOptions& options = config.addonOptions.heTriggerOptions;
+	uint32_t profileCeiling = options.profiles_count + 1;
+	uint32_t requestedProfile = options.profileNumber > 1 ? options.profileNumber - 1 : profileCeiling;
+	while (!setHETriggerProfile(requestedProfile)) {
+		requestedProfile = requestedProfile > 1 ? requestedProfile - 1 : profileCeiling;
+	}
+}
+
+GpioAction Storage::getHETriggerAction(uint8_t trigger)
+{
+	const HETriggerOptions& options = config.addonOptions.heTriggerOptions;
+	if (options.profileNumber < 2 || options.profileNumber > options.profiles_count + 1u)
+		return options.triggers[trigger].action;
+
+	const uint8_t action = options.profiles[options.profileNumber-2].actions.bytes[trigger];
+	return action ? static_cast<GpioAction>(action) : GpioAction::NONE;
+}
+
 /**
  * @brief Return the current profile label.
  */

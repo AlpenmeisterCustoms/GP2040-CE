@@ -17,6 +17,12 @@ export type Trigger = {
 	rtContinuous: boolean;
 };
 
+// Actions of profiles 2-4, profile 1 uses the trigger actions
+export type HEProfile = {
+	enabled: boolean;
+	actions: PinActionValues[];
+};
+
 // Multiplexers the firmware stores, one per muxADCPin0-3
 export const MAX_MUXES = 4;
 
@@ -40,6 +46,7 @@ type State = {
 	triggers: Trigger[];
 	// Last loaded or saved triggers, for spotting unsaved edits
 	savedTriggers: Trigger[];
+	profiles: HEProfile[];
 	loadingTriggers: boolean;
 };
 
@@ -47,6 +54,7 @@ type Actions = {
 	fetchHETriggers: () => void;
 	setHETrigger: (trigger: Trigger & { id: number }) => void;
 	setAllHETriggers: (trigger: Partial<Trigger>) => void;
+	setHEProfile: (index: number, profile: Partial<HEProfile>) => void;
 	saveHETriggers: (switchTravel: number) => Promise<object>;
 	resetHETriggers: () => void;
 };
@@ -65,9 +73,15 @@ const DEFAULT_TRIGGERS: Trigger[] = Array.from({ length: 32 }, () => ({
 	rtContinuous: false,
 }));
 
+const DEFAULT_PROFILES: HEProfile[] = Array.from({ length: 3 }, () => ({
+	enabled: false,
+	actions: Array.from({ length: 32 }, () => -10),
+}));
+
 const INITIAL_STATE: State = {
 	triggers: DEFAULT_TRIGGERS,
 	savedTriggers: DEFAULT_TRIGGERS,
+	profiles: DEFAULT_PROFILES,
 	loadingTriggers: false,
 };
 
@@ -105,11 +119,20 @@ const useHETriggerStore = create<State & Actions>()((set, get) => ({
 			})),
 		}));
 	},
+	setHEProfile: (index, profile) => {
+		set((state) => ({
+			...state,
+			profiles: state.profiles.map((current, i) =>
+				i === index ? { ...current, ...profile } : current,
+			),
+		}));
+	},
 
 	saveHETriggers: async (switchTravel) => {
-		const triggers = get().triggers;
+		const { triggers, profiles } = get();
 		const response = await WebApi.setHETriggerCalibrations({
 			triggers,
+			profiles,
 			heTriggerSwitchTravel: switchTravel,
 		});
 		set({ savedTriggers: triggers });

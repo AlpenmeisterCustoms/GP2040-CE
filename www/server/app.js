@@ -1125,7 +1125,11 @@ app.get('/api/getHETriggerCalibrations', (req, res) => {
 			rtContinuous: false,
 		});
 	}
-	return res.send({ triggers });
+	const profiles = Array.from({ length: 3 }, (_, i) => ({
+		enabled: i === 0,
+		actions: triggers.map(({ action }) => action),
+	}));
+	return res.send({ triggers, profiles });
 });
 
 app.get('/api/getMacroAddonOptions', (req, res) => {

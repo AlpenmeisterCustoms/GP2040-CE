@@ -981,6 +981,12 @@ message HETriggerMux
     optional int32 selectPin3 = 4;
 }
 
+message HETriggerProfile
+{
+    optional bool enabled = 1;
+    optional bytes actions = 2 [(nanopb).max_size = 32]; // GpioAction per trigger, 0 = unassigned
+}
+
 message HETriggerOptions
 {
     optional bool enabled = 1;
@@ -999,6 +1005,8 @@ message HETriggerOptions
     optional bool separateSelectPins = 14;
     repeated HETriggerMux muxes = 15 [(nanopb).max_count = 4];
     optional float switchTravel = 16; // Web UI only: switch travel in mm for display (0 = unset)
+    repeated HETriggerProfile profiles = 17 [(nanopb).max_count = 3]; // Profiles 2-4, profile 1 uses the trigger actions
+    optional uint32 profileNumber = 18;
 }
 
 message HostLightingOptions

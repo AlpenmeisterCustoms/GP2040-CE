@@ -63,6 +63,10 @@ public:
 	bool setProfile(const uint32_t);		// profile support for multiple mappings
 	void nextProfile();
 	void previousProfile();
+	bool setHETriggerProfile(const uint32_t);
+	void nextHETriggerProfile();
+	void previousHETriggerProfile();
+	GpioAction getHETriggerAction(uint8_t trigger);
 	void setFunctionalPinMappings();
 	void setBootModeFunctionalPinMappings();
 	char* currentProfileLabel();

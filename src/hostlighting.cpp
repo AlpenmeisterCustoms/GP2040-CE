@@ -894,7 +894,7 @@ static GpioAction keyAction(uint16_t key) {
 	if (key < KEY_TRIGGER)
 		return Storage::getInstance().getProfilePinMappings()[key].action;
 	if (key < KEY_EXPANDER)
-		return addons.heTriggerOptions.triggers[key - KEY_TRIGGER].action;
+		return Storage::getInstance().getHETriggerAction(key - KEY_TRIGGER);
 	const GpioMappingInfo& pin = addons.pcf8575Options.pins[key - KEY_EXPANDER];
 	return (pin.direction == GPIO_DIRECTION_INPUT) ? pin.action : GpioAction::NONE;
 }
@@ -1557,6 +1557,11 @@ uint32_t HostLighting::currentToken() {
 	const uint32_t profile = appliedProfile();
 	if (profile != hashedProfile) {
 		hashedProfile = profile;
+		tokenStale = true;
+	}
+	const uint32_t heProfile = Storage::getInstance().getAddonOptions().heTriggerOptions.profileNumber;
+	if (heProfile != hashedHEProfile) {
+		hashedHEProfile = heProfile;
 		tokenStale = true;
 	}
 	bool keysOnly = false;

@@ -1542,6 +1542,14 @@ void ConfigUtils::initUnsetPropertiesWithDefaults(Config& config)
     // reminder that this must be set or else nanopb won't retain anything
     config.addonOptions.heTriggerOptions.triggers_count = HETRIGGER_COUNT;
 
+    const uint8_t emptyHEProfileActions[HETRIGGER_COUNT] = {};
+    for (HETriggerProfile& profile : config.addonOptions.heTriggerOptions.profiles) {
+        INIT_UNSET_PROPERTY(profile, enabled, false);
+        INIT_UNSET_PROPERTY_BYTES(profile, actions, emptyHEProfileActions);
+    }
+    config.addonOptions.heTriggerOptions.profiles_count = HETRIGGER_PROFILE_COUNT;
+    INIT_UNSET_PROPERTY(config.addonOptions.heTriggerOptions, profileNumber, 1);
+
     // addonOptions.absoluteAnalogOptions
     INIT_UNSET_PROPERTY(config.addonOptions.absoluteAnalogOptions, enabled, !!ABSOLUTE_ANALOG_ENABLED);
     for (uint8_t absoluteAnalogIndex = 0; absoluteAnalogIndex < ABSOLUTE_ANALOG_COUNT; absoluteAnalogIndex++) {

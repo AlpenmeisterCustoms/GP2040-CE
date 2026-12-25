@@ -5,6 +5,7 @@
 #include "addons/he_rapid_trigger.h"
 
 #define HETRIGGER_COUNT 32
+#define HETRIGGER_PROFILE_COUNT 3 // Profiles 2-4, profile 1 uses the trigger actions
 #define HETRIGGER_MUX_COUNT 4 // Multiplexers, one per muxADCPin0-3
 
 #ifndef HETRIGGER_ENABLED
@@ -932,6 +933,7 @@ public:
 private:
     void scan(bool applyActions);
     void selectChannel(uint8_t mux, uint8_t channel);
+    void initSmoothing();
     uint16_t emaSmoothing(uint16_t value, uint16_t previous);
     int muxTotal;
     int selectPins;
@@ -941,6 +943,7 @@ private:
     uint16_t emaSmoothingReads[32];
     HERapidTriggerState triggerState[32];
     float emaSmoothingFactor;
+    uint32_t lastProfileNumber;
 
     // Used during processing
     uint32_t mux;

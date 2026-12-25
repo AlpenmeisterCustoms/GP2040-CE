@@ -2405,10 +2405,11 @@ std::string getHETriggerVoltages()
 
 std::string getHETriggerCalibrations()
 {
-    const size_t capacity = JSON_OBJECT_SIZE(500);
+    const size_t capacity = JSON_OBJECT_SIZE(600);
     DynamicJsonDocument doc(capacity);
 
-    HETriggerInfo * heTriggers = Storage::getInstance().getAddonOptions().heTriggerOptions.triggers;
+    const HETriggerOptions& options = Storage::getInstance().getAddonOptions().heTriggerOptions;
+    const HETriggerInfo * heTriggers = options.triggers;
 
     JsonArray triggerList = doc.createNestedArray("triggers");
     for(int i = 0; i < 32; i++) {
@@ -2424,6 +2425,16 @@ std::string getHETriggerCalibrations()
         trigger["rtReleaseSensitivity"] = heTriggers[i].rtReleaseSensitivity;
         trigger["rtSeparateSensitivity"] = heTriggers[i].rtSeparateSensitivity;
         trigger["rtContinuous"] = heTriggers[i].rtContinuous;
+    }
+
+    JsonArray profileList = doc.createNestedArray("profiles");
+    for (const HETriggerProfile& heProfile : options.profiles) {
+        JsonObject profile = profileList.createNestedObject();
+        profile["enabled"] = heProfile.enabled;
+        JsonArray actions = profile.createNestedArray("actions");
+        for (int i = 0; i < 32; i++) {
+            actions.add(heProfile.actions.bytes[i] ? heProfile.actions.bytes[i] : static_cast<int>(GpioAction::NONE));
+        }
     }
 
     return serialize_json(doc);
@@ -2462,6 +2473,19 @@ std::string setHETriggerCalibrations()
     docToValue(heTriggerOptions.switchTravel, doc, "heTriggerSwitchTravel");
     heTriggerOptions.switchTravel = clampSwitchTravel(heTriggerOptions.switchTravel);
     heTriggerOptions.triggers_count = 32;
+
+    JsonArray profileList = doc["profiles"];
+    for (size_t p = 0; p < std::min<size_t>(profileList.size(), HETRIGGER_PROFILE_COUNT); p++) {
+        HETriggerProfile& heProfile = heTriggerOptions.profiles[p];
+        heProfile.enabled = profileList[p]["enabled"];
+        for (int i = 0; i < 32; i++) {
+            const int action = profileList[p]["actions"][i];
+            heProfile.actions.bytes[i] = action > 0 ? action : 0;
+        }
+    }
+    if (!Storage::getInstance().setHETriggerProfile(heTriggerOptions.profileNumber))
+        heTriggerOptions.profileNumber = 1;
+
     EventManager::getInstance().triggerEvent(new GPStorageSaveEvent(true));
 
     return serialize_json(doc);
