@@ -383,6 +383,8 @@ app.get('/api/getAnimationProtoOptions', (req, res) => {
 		AnimationOptions: {
 			brightness: 5,
 			idletimeout: 0,
+			followButtonProfile: 0,
+			followHEProfile: 0,
 			baseProfileIndex: 0,
 			customColors: [255],
 			profiles: [

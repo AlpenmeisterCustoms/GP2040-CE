@@ -841,6 +841,8 @@ void ConfigUtils::initUnsetPropertiesWithDefaults(Config& config)
     }
     INIT_UNSET_PROPERTY(config.animationOptions, baseProfileIndex, 0);
     INIT_UNSET_PROPERTY(config.animationOptions, autoDisableTime, LEDS_AUTO_DISABLE_TIME);
+    INIT_UNSET_PROPERTY(config.animationOptions, followButtonProfile, !!LEDS_FOLLOW_BUTTON_PROFILE);
+    INIT_UNSET_PROPERTY(config.animationOptions, followHEProfile, !!LEDS_FOLLOW_HE_PROFILE);
 
     // Fresh Install, profiles are not set
     if ( config.animationOptions.profiles_count == 0 ) {

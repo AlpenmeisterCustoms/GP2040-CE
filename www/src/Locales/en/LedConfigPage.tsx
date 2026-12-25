@@ -93,6 +93,8 @@ export default {
 	theme: {
 		'profile-label': 'Active profile',
 		'idle-timout-label': 'Disable Lights Timeout (0 is disabled)',
+		'follow-button-profile-label': 'Follow button profile',
+		'follow-he-profile-label': 'Follow Hall Effect profile',
 		'current-led-brightness-label': 'Current Brightness: {{percent}}% of max',
 		'profile-number': 'Profile {{profileNumber}}',
 		'case-animation-label': 'Case animation',

@@ -1672,6 +1672,8 @@ std::string setAnimationProtoOptions()
     options.brightness = AnimOptions["brightness"].as<uint32_t>();
     options.brightness = std::clamp<uint32_t>(options.brightness, 0, AnimStation.getBrightnessSteps());
     options.autoDisableTime = AnimOptions["idletimeout"].as<uint32_t>() * 1000;
+    options.followButtonProfile = (AnimOptions["followButtonProfile"] | 0) != 0;
+    options.followHEProfile = !options.followButtonProfile && (AnimOptions["followHEProfile"] | 0) != 0;
     const int32_t baseProfileIndex = AnimOptions["baseProfileIndex"] | -1;
     options.baseProfileIndex = (baseProfileIndex >= -1 && baseProfileIndex < MAX_ANIMATION_PROFILES) ? baseProfileIndex : -1;
     AnimStation.SetSavedMode(options.baseProfileIndex);
@@ -1709,6 +1711,8 @@ std::string getAnimationProtoOptions()
     AnimOptions["brightness"] = checkedBrightness;
     AnimOptions["baseProfileIndex"] = AnimStation.GetSavedMode();
     AnimOptions["idletimeout"] = (options.autoDisableTime / 1000);
+    AnimOptions["followButtonProfile"] = options.followButtonProfile ? 1 : 0;
+    AnimOptions["followHEProfile"] = options.followHEProfile ? 1 : 0;
     JsonArray customColorsList = AnimOptions.createNestedArray("customColors");
     for (int customColorsIndex = 0; customColorsIndex < options.customColors_count; ++customColorsIndex)
     {

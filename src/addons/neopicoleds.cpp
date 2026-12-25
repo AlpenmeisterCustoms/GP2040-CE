@@ -337,6 +337,7 @@ void NeoPicoLEDAddon::process()
 	//Check for button combos that change animation settings
 	GamepadHotkey action = ProcessAnimationHotkeys(gamepad);
 	AnimStation.HandleEvent(action);
+	followProfile();
 
 	//Check each light's own input (GPIO pin or HE sensor) so inputs sharing a gamepad button light separately
 	const Mask_t gpioValues = Storage::getInstance().GetGamepad()->debouncedGpio;
@@ -390,6 +391,28 @@ void NeoPicoLEDAddon::process()
 	//queue up next frame time
 	this->lastRunTime = get_absolute_time();
 	this->nextRunTime = make_timeout_time_ms(NeoPicoLEDAddon::intervalMS);
+}
+
+void NeoPicoLEDAddon::followProfile()
+{
+	AnimationStation & AnimStation = AnimationStation::getInstance();
+	if (AnimStation.IsTestModeActive())
+		return;
+
+	const AnimationOptions& options = Storage::getInstance().getAnimationOptions();
+	uint32_t profileNumber = 0;
+	if (options.followButtonProfile)
+		profileNumber = Storage::getInstance().getGamepadOptions().profileNumber;
+	else if (options.followHEProfile)
+		profileNumber = Storage::getInstance().getAddonOptions().heTriggerOptions.profileNumber;
+
+	if (profileNumber == followedProfileNumber)
+		return;
+	followedProfileNumber = profileNumber;
+
+	// Keep the current LED profile if there is no enabled one with this number
+	if (profileNumber >= 1 && profileNumber <= MAX_ANIMATION_PROFILES && options.profiles[profileNumber-1].bEnabled)
+		AnimStation.SetMode(profileNumber-1);
 }
 
 ///////////////////////////////////

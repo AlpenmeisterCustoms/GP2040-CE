@@ -54,6 +54,8 @@ export type AnimationOptions = {
 	customColors: number[];
 	profiles: AnimationProfile[];
 	idletimeout: number;
+	followButtonProfile: number;
+	followHEProfile: number;
 };
 
 export type LedOptions = {
@@ -101,6 +103,8 @@ const INITIAL_STATE: State = {
 	AnimationOptions: {
 		brightness: 0,
 		idletimeout: 0,
+		followButtonProfile: 0,
+		followHEProfile: 0,
 		baseProfileIndex: 0,
 		customColors: [],
 		profiles: [],

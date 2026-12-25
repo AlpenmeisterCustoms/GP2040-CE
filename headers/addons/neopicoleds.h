@@ -119,6 +119,14 @@
 #define LEDS_BRIGHTNESS -1
 #endif
 
+#ifndef LEDS_FOLLOW_BUTTON_PROFILE
+#define LEDS_FOLLOW_BUTTON_PROFILE 0
+#endif
+
+#ifndef LEDS_FOLLOW_HE_PROFILE
+#define LEDS_FOLLOW_HE_PROFILE 0
+#endif
+
 #ifndef LEDS_AUTO_DISABLE_TIME
 #define LEDS_AUTO_DISABLE_TIME 0 // in ms
 #endif
@@ -551,6 +559,7 @@ public:
 private:
 	void configureLEDs();
 	void handleSystemReboot(GPEvent* e);
+	void followProfile();
 
 	GamepadHotkey ProcessAnimationHotkeys(Gamepad *gamepad);
 
@@ -591,6 +600,7 @@ private:
 	InputMode inputMode; // HACK
 	std::map<std::string, int> buttonPositions;
 	bool turnOffWhenSuspended;
+	uint32_t followedProfileNumber = 0;
 
 	bool bHasSetupNeoPico = false;
 };

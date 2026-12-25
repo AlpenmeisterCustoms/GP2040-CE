@@ -106,6 +106,8 @@ const schema = yup.object({
 			.min(0, 'Idle timout value must be at least 0')
 			.max(300, 'Idle timout value cannot be more than 300 seconds')
 			.required('Idle timout value is required'),
+		followButtonProfile: yup.number(),
+		followHEProfile: yup.number(),
 		profiles: yup.array().of(
 			yup.object().shape({
 				bEnabled: yup.number().required(),
@@ -600,6 +602,38 @@ export default function LedConfigPage() {
 									step={1}
 									value={values.AnimationOptions.brightness}
 									onChange={handleChange}
+								/>
+							</div>
+						</Row>
+						<Row>
+							<div className="col-sm-4 mb-3">
+								<FormCheck
+									id="followButtonProfile"
+									label={t('LedConfigPage:theme.follow-button-profile-label')}
+									type="switch"
+									checked={Boolean(values.AnimationOptions.followButtonProfile)}
+									onChange={(e) =>
+										setFieldValue('AnimationOptions', {
+											...values.AnimationOptions,
+											followButtonProfile: e.target.checked ? 1 : 0,
+											followHEProfile: 0,
+										})
+									}
+								/>
+							</div>
+							<div className="col-sm-4 mb-3">
+								<FormCheck
+									id="followHEProfile"
+									label={t('LedConfigPage:theme.follow-he-profile-label')}
+									type="switch"
+									checked={Boolean(values.AnimationOptions.followHEProfile)}
+									onChange={(e) =>
+										setFieldValue('AnimationOptions', {
+											...values.AnimationOptions,
+											followHEProfile: e.target.checked ? 1 : 0,
+											followButtonProfile: 0,
+										})
+									}
 								/>
 							</div>
 						</Row>
