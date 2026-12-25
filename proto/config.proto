@@ -539,6 +539,8 @@ message ProfileSliderOptions
     optional uint32 numPositions = 2;
     optional uint32 defaultProfile = 3;
     repeated uint32 profileAssignments = 4 [(nanopb).max_count = 8];
+    optional bool switchButtonProfile = 5;
+    optional bool switchHEProfile = 6;
 }
 
 message ReverseOptions

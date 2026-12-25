@@ -2658,6 +2658,8 @@ std::string setAddonOptions()
     docToValue(profileSliderOptions.enabled, doc, "SliderProfileInputEnabled");
     docToValue(profileSliderOptions.numPositions, doc, "sliderProfileNumPositions");
     docToValue(profileSliderOptions.defaultProfile, doc, "sliderProfileDefaultProfile");
+    docToValue(profileSliderOptions.switchButtonProfile, doc, "sliderProfileSwitchButtonProfile");
+    docToValue(profileSliderOptions.switchHEProfile, doc, "sliderProfileSwitchHEProfile");
     // Handle profile assignments array
     if (doc.containsKey("sliderProfileAssignments")) {
         JsonArray profileArray = doc["sliderProfileAssignments"];
@@ -3192,6 +3194,8 @@ std::string getAddonOptions()
     writeDoc(doc, "SliderProfileInputEnabled", profileSliderOptions.enabled);
     writeDoc(doc, "sliderProfileNumPositions", profileSliderOptions.numPositions);
     writeDoc(doc, "sliderProfileDefaultProfile", profileSliderOptions.defaultProfile);
+    writeDoc(doc, "sliderProfileSwitchButtonProfile", profileSliderOptions.switchButtonProfile);
+    writeDoc(doc, "sliderProfileSwitchHEProfile", profileSliderOptions.switchHEProfile);
     JsonArray profileAssignmentsArray = doc.createNestedArray("sliderProfileAssignments");
     for (size_t i = 0; i < profileSliderOptions.profileAssignments_count; i++) {
         profileAssignmentsArray.add(profileSliderOptions.profileAssignments[i]);

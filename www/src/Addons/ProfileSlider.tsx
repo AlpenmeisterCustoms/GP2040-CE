@@ -34,6 +34,12 @@ export const profileSliderScheme = {
 		.array()
 		.of(yup.number().min(1).max(MAX_PROFILES))
 		.label('Slider Profile Assignments'),
+	sliderProfileSwitchButtonProfile: yup
+		.number()
+		.label('Slider Profile Switch Button Profile'),
+	sliderProfileSwitchHEProfile: yup
+		.number()
+		.label('Slider Profile Switch Hall Effect Profile'),
 };
 
 export const profileSliderState = {
@@ -41,6 +47,8 @@ export const profileSliderState = {
 	sliderProfileNumPositions: 2,
 	sliderProfileDefaultProfile: 1,
 	sliderProfileAssignments: [1, 2, 3, 4, 5, 6, 7, 8],
+	sliderProfileSwitchButtonProfile: 1,
+	sliderProfileSwitchHEProfile: 0,
 };
 
 const ProfileSlider = ({
@@ -105,6 +113,31 @@ const ProfileSlider = ({
 						]}
 					/>
 				</div>
+
+				<FormCheck
+					label={t('AddonsConfig:profile-slider-switch-button-profile-label')}
+					type="switch"
+					id="SliderProfileSwitchButtonProfile"
+					className="mb-2"
+					isInvalid={false}
+					checked={Boolean(values.sliderProfileSwitchButtonProfile)}
+					onChange={(e) => {
+						handleCheckbox('sliderProfileSwitchButtonProfile');
+						handleChange(e);
+					}}
+				/>
+				<FormCheck
+					label={t('AddonsConfig:profile-slider-switch-he-profile-label')}
+					type="switch"
+					id="SliderProfileSwitchHEProfile"
+					className="mb-3"
+					isInvalid={false}
+					checked={Boolean(values.sliderProfileSwitchHEProfile)}
+					onChange={(e) => {
+						handleCheckbox('sliderProfileSwitchHEProfile');
+						handleChange(e);
+					}}
+				/>
 
 				<Row className="mb-3">
 					<FormControl

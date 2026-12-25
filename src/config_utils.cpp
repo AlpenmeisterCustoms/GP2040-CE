@@ -1053,6 +1053,8 @@ void ConfigUtils::initUnsetPropertiesWithDefaults(Config& config)
     INIT_UNSET_PROPERTY(config.addonOptions.profileSliderOptions, enabled, !!SLIDER_PROFILE_ENABLED);
     INIT_UNSET_PROPERTY(config.addonOptions.profileSliderOptions, numPositions, SLIDER_PROFILE_NUM_POSITIONS);
     INIT_UNSET_PROPERTY(config.addonOptions.profileSliderOptions, defaultProfile, SLIDER_PROFILE_DEFAULT_PROFILE);
+    INIT_UNSET_PROPERTY(config.addonOptions.profileSliderOptions, switchButtonProfile, !!SLIDER_PROFILE_SWITCH_BUTTON_PROFILE);
+    INIT_UNSET_PROPERTY(config.addonOptions.profileSliderOptions, switchHEProfile, !!SLIDER_PROFILE_SWITCH_HE_PROFILE);
 
     // addonOptions.analogADS1115Options
     INIT_UNSET_PROPERTY(config.addonOptions.analogADS1115Options, enabled, !!I2C_ANALOG1115_ENABLED);

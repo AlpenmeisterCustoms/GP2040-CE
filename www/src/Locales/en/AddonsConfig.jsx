@@ -199,6 +199,8 @@ export default {
 	'profile-slider-header-text': 'Profile Selection Slider',
 	'profile-slider-sub-header-text':
 		'Note: GPIO pins for the profile slider positions are configured in the Pin Mapping page.',
+	'profile-slider-switch-button-profile-label': 'Switch Button Profile',
+	'profile-slider-switch-he-profile-label': 'Switch Hall Effect Profile',
 	'profile-slider-num-positions-label': 'Number of Slider Positions',
 	'profile-slider-default-profile-label': 'Default Profile',
 	'profile-slider-position-label': 'Profile for Position {{position}}',

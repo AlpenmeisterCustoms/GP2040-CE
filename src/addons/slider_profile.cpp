@@ -47,14 +47,13 @@ void SliderProfileInput::setup()
 
 uint32_t SliderProfileInput::read() {
     const ProfileSliderOptions& options = Storage::getInstance().getAddonOptions().profileSliderOptions;
-    uint32_t currentProfile = Storage::getInstance().GetGamepad()->getOptions().profileNumber;
 
     // Masks are rebuilt from the active profile's pin mappings on every
     // profile change; if the new profile doesn't map any slider positions,
     // hold the current profile instead of snapping to the default profile,
     // which would oscillate between the two profiles
     if (anyPositionMask == 0) {
-        return currentProfile;
+        return 0;
     }
 
     Mask_t values = Storage::getInstance().GetGamepad()->debouncedGpio;
@@ -71,12 +70,8 @@ uint32_t SliderProfileInput::read() {
         }
     }
 
-    // No GPIO position matched, return default profile
-    if (options.defaultProfile > 0) {
-        return options.defaultProfile;
-    }
-    // Fallback: stay at current profile
-    return currentProfile;
+    // No GPIO position matched, return default profile (0 stays at the current profile)
+    return options.defaultProfile;
 }
 
 /**
@@ -91,9 +86,16 @@ void SliderProfileInput::process()
 {
     // Get Slider State
     uint32_t profileNumber = read();
+    if (profileNumber == 0) {
+        return;
+    }
 
-    Gamepad * gamepad = Storage::getInstance().GetGamepad();
-    if (gamepad->getOptions().profileNumber != profileNumber) {
-        Storage::getInstance().setProfile(profileNumber);
+    Storage& storage = Storage::getInstance();
+    const ProfileSliderOptions& options = storage.getAddonOptions().profileSliderOptions;
+    if (options.switchButtonProfile && storage.getGamepadOptions().profileNumber != profileNumber) {
+        storage.setProfile(profileNumber);
+    }
+    if (options.switchHEProfile && storage.getAddonOptions().heTriggerOptions.profileNumber != profileNumber) {
+        storage.setHETriggerProfile(profileNumber);
     }
 }
